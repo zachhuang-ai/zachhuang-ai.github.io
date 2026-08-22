@@ -1,5 +1,6 @@
 ---
 name: "Zach Huang"
+avatar: "ZachHuang_500K.jpg"
 shortBio: "Building learning systems for vision, interaction understanding, and physical intelligence."
 institution: "University of Washington CSE · Fall 2026"
 ---
