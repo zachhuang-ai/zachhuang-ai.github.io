@@ -1,0 +1,30 @@
+---
+import { getCollection } from "astro:content";
+import { readdir } from "node:fs/promises";
+import BaseDetail from "../../layouts/BaseDetail.astro";
+import { PAGES } from "../../config";
+
+if (PAGES["selected-work"].isActive === false) {
+    return Astro.redirect("/404");
+}
+
+export async function getStaticPaths() {
+    if (PAGES["selected-work"].isActive === false) return [];
+    try {
+        const files = await readdir("src/content/selected-work");
+        if (!files.some((file) => file.endsWith(".md"))) return [];
+    } catch {
+        return [];
+    }
+
+    const entries = await getCollection("selected-work");
+    return entries.map((entry) => ({
+        params: { id: entry.id },
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+---
+
+<BaseDetail collection="selected-work" id={entry.id} />

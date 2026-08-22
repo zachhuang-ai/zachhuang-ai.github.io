@@ -1,0 +1,43 @@
+---
+export interface TimelineItemData {
+    title: string;
+    period: string;
+    subtitle: string;
+    description?: string;
+    thesis?: string;
+    side?: "left" | "right";
+}
+
+interface Props {
+    items: TimelineItemData[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="timeline">
+    {
+        items.map((item) => (
+            <div class={`timeline-item ${item.side === "right" ? "timeline-item-right" : "timeline-item-left"}`}>
+                <div class="timeline-marker" aria-hidden="true">
+                    <span class="timeline-dot">✓</span>
+                </div>
+                <article class="timeline-content">
+                    <span class="timeline-period">{item.period}</span>
+                    <h3 class="timeline-title">{item.title}</h3>
+                    <div class="timeline-subtitle">{item.subtitle}</div>
+                    {item.description && (
+                        <p class="timeline-description">
+                            {item.description}
+                        </p>
+                    )}
+                    {item.thesis && (
+                        <p class="timeline-description timeline-thesis">
+                            Thesis: {item.thesis}
+                        </p>
+                    )}
+                </article>
+            </div>
+        ))
+    }
+</div>

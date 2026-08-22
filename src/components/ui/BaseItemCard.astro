@@ -1,0 +1,105 @@
+---
+import Tag from "./Tag.astro";
+import Icon from "./Icon.astro";
+import type { ListingPublication } from "../../types";
+
+interface Props {
+    title: string;
+    href: string;
+    subTitle?: string;
+    description?: string;
+    currentDirection?: string;
+    date?: string;
+    authors?: string;
+    extraInput?: string;
+    tags?: string[];
+    externalUrl?: string;
+    externalLabel?: string;
+    showReadMore?: boolean;
+    publications?: ListingPublication[];
+}
+
+const { title, href, subTitle, description, currentDirection, date, authors, extraInput, tags, externalUrl, externalLabel = "View", showReadMore, publications } = Astro.props;
+---
+
+<article class="card">
+    <div class="card-content">
+        <a href={href} class="card-title">{title}</a>
+        {subTitle && <p class="card-subtitle">{subTitle}</p>}
+
+        <div class="card-meta">
+            {date && (
+                <span class="flex items-center gap-1">
+                    <Icon name="Calendar" size={24} />
+                    <span>{date}</span>
+                </span>
+            )}
+            {authors && (
+                <span class="flex items-center gap-1">
+                    <Icon name="User" size={24} />
+                    <span>{authors}</span>
+                </span>
+            )}
+            {extraInput && (
+                <span class="flex items-center gap-1">
+                    <Icon name="Institution" size={24} />
+                    <span>{extraInput}</span>
+                </span>
+            )}
+        </div>
+
+        {
+            tags && tags.length > 0 && (
+                <div class="flex gap-2 flex-wrap mb-3">
+                    {tags.map((tag) => (
+                        <Tag name={tag} size="sm" />
+                    ))}
+                </div>
+            )
+        }
+
+        {description && <p class="card-desc">{description}</p>}
+        {publications && publications.length > 0 && (
+            <div class="card-publications">
+                {publications.map((publication) => (
+                    <div class="card-publication">
+                        <p class="card-publication-title">{publication.title}</p>
+                        {(publication.journal || publication.externalUrl) && (
+                            <p class="card-publication-meta">
+                                {publication.journal && <span>{publication.journal}</span>}
+                                {publication.journal && publication.externalUrl && <span> · </span>}
+                                {publication.externalUrl && (
+                                    <a
+                                        href={publication.externalUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="card-publication-link"
+                                    >
+                                        Paper
+                                    </a>
+                                )}
+                            </p>
+                        )}
+                        {publication.status && <p class="card-publication-status">{publication.status}</p>}
+                    </div>
+                ))}
+            </div>
+        )}
+        {currentDirection && (
+            <p class="card-current-direction">
+                <strong>Current Direction:</strong> {currentDirection}
+            </p>
+        )}
+        {showReadMore && <a href={href} class="card-read-more">Read more</a>}
+    </div>
+
+    {
+        externalUrl && (
+            <div class="flex-shrink-0">
+                <a href={externalUrl} target="_blank" rel="noopener noreferrer" class="card-link">
+                    {externalLabel}
+                </a>
+            </div>
+        )
+    }
+</article>

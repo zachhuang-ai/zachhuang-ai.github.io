@@ -1,0 +1,52 @@
+---
+import { NAV_LINKS, PAGES } from "../../config";
+
+const currentPath = Astro.url.pathname;
+const baseUrl = import.meta.env.BASE_URL;
+const basePath = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+
+function withBase(href: string) {
+    const normalizedHref = href === "/" ? "" : href;
+    return `${basePath}${normalizedHref}` || "/";
+}
+
+function stripBase(pathname: string) {
+    if (basePath && pathname.startsWith(basePath)) {
+        return pathname.slice(basePath.length) || "/";
+    }
+    return pathname;
+}
+
+const currentRoute = stripBase(currentPath);
+---
+
+<nav class="navbar">
+    <ul class="nav-links">
+        {
+            NAV_LINKS.filter((link) => {
+                const isHome = link.href === "/";
+                const pageKey = isHome
+                    ? "home"
+                    : link.href.split("/").filter(Boolean)[0];
+                const pageConfig = (PAGES as any)[pageKey];
+                return link.isActive !== false && pageConfig?.active !== false;
+            }).map((link) => (
+                <li>
+                    <a
+                        href={withBase(link.href)}
+                        class={`nav-link ${
+                            currentRoute === link.href ||
+                            (link.href !== "/" &&
+                                currentRoute.startsWith(link.href))
+                                ? "active"
+                                : "inactive"
+                        }`}
+                    >
+                        {link.label}
+                        <span class="nav-link-line" />
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</nav>

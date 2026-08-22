@@ -1,0 +1,144 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import BackLink from "../components/ui/BackLink.astro";
+import Tag from "../components/ui/Tag.astro";
+import Icon from "../components/ui/Icon.astro";
+import { getDetailItem } from "../utils/adapters";
+import { SITE } from "../config";
+
+interface Props {
+    collection: "research" | "writing" | "selected-work";
+    id: string;
+}
+
+const { collection, id } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+const entry = (await getEntry(collection, id)) as any;
+
+if (!entry) return Astro.redirect("/404");
+
+const { Content } = await render(entry);
+const detail = getDetailItem(entry, collection);
+
+const meta = [];
+if (detail.date) meta.push({ label: "Date", value: detail.date, icon: "Calendar" });
+if (detail.authors) meta.push({ label: "Author", value: detail.authors, icon: "User" });
+if (detail.extraInput) {
+    const icon = "Institution";
+    const label = collection === "research" && entry.data.journal ? "Journal" : "Info";
+    meta.push({ label, value: detail.extraInput, icon });
+}
+
+const description = entry.data.description || detail.description || SITE.desc;
+const ogImage = entry.data.image || SITE.ogImage;
+const showSummaryFields = collection !== "selected-work";
+const publications = collection === "research" ? entry.data.publications || [] : [];
+const currentDirection = collection === "research"
+    ? entry.data["current-direction"] || entry.data.current_direction
+    : undefined;
+
+function withBase(path: string) {
+    const normalizedBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+    return `${normalizedBase}${path.replace(/^\//, "")}`;
+}
+
+const backHref = withBase(detail.backHref);
+---
+
+<BaseLayout title={detail.title} description={description} ogImage={ogImage} ogType="article">
+    <div class="flex justify-between items-center mb-4">
+        <BackLink href={backHref} label={collection} />
+        {detail.externalUrl && (
+            <a href={detail.externalUrl} target="_blank" rel="noopener noreferrer" class="link">
+                View external
+            </a>
+        )}
+    </div>
+
+    <article>
+        <h1 class="page-title mb-4">{detail.title}</h1>
+        {detail.subTitle && <p class="detail-subtitle">{detail.subTitle}</p>}
+
+        {meta.length > 0 && (
+            <div class="card-meta mb-4">
+                {meta.map((m: any) => (
+                    <span class="flex items-center gap-1">
+                        <Icon name={m.icon} size={14} />
+                        <span>{m.value}</span>
+                    </span>
+                ))}
+            </div>
+        )}
+
+        {detail.tags && detail.tags.length > 0 && (
+            <div class="flex gap-2 flex-wrap mb-4">
+                {detail.tags.map((tag: string) => (
+                    <Tag name={tag} size="sm" />
+                ))}
+            </div>
+        )}
+
+        {showSummaryFields && detail.description && <p class="detail-desc">{detail.description}</p>}
+
+        <div class="prose">
+            <Content />
+        </div>
+
+        {publications.length > 0 && (
+            <section class="publication-list">
+                <h2 class="section-title">Publications</h2>
+                {publications.map((publication: any) => {
+                    const journal = publication.journal || publication.jouranl;
+                    const externalUrl = publication.external_url || publication["external-url"];
+                    return (
+                        <article class="publication-item">
+                            <h3 class="publication-title">{publication.title}</h3>
+                            <div class="card-meta">
+                                {publication.date && (
+                                    <span class="flex items-center gap-1">
+                                        <Icon name="Calendar" size={14} />
+                                        <span>{publication.date}</span>
+                                    </span>
+                                )}
+                                {publication.author && (
+                                    <span class="flex items-center gap-1">
+                                        <Icon name="User" size={14} />
+                                        <span>{publication.author}</span>
+                                    </span>
+                                )}
+                                {journal && (
+                                    <span class="flex items-center gap-1">
+                                        <Icon name="Institution" size={14} />
+                                        <span>{journal}</span>
+                                    </span>
+                                )}
+                            </div>
+                            {publication.description && <p class="publication-desc">{publication.description}</p>}
+                            {externalUrl && (
+                                <a
+                                    href={externalUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="card-read-more"
+                                >
+                                    Paper
+                                </a>
+                            )}
+                        </article>
+                    );
+                })}
+            </section>
+        )}
+
+        {currentDirection && (
+            <section class="current-direction">
+                <h2 class="section-title">Current Direction</h2>
+                <p class="current-direction-text">{currentDirection}</p>
+            </section>
+        )}
+
+        <slot name="share" />
+        <slot name="footer" />
+    </article>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import BaseListing from "../../layouts/BaseListing.astro";
+import { PAGES } from "../../config";
+
+if (PAGES["selected-work"].isActive === false) {
+    return Astro.redirect("/404");
+}
+
+const entries = await getCollection("selected-work");
+---
+
+<BaseListing
+    collection="selected-work"
+    entries={entries}
+    title={PAGES["selected-work"].title}
+    subtitle={PAGES["selected-work"].subtitle}
+/>

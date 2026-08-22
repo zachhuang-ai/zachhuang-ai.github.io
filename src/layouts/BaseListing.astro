@@ -1,0 +1,76 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BaseItemCard from "../components/ui/BaseItemCard.astro";
+import { getListingItem } from "../utils/adapters";
+
+interface Props {
+    collection: "research" | "writing" | "selected-work" | "all";
+    title: string;
+    subtitle?: string;
+    entries?: any[];
+    page?: any;
+}
+
+const { collection, title, subtitle, entries: manualEntries, page } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+
+function withBase(path: string) {
+    const normalizedBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+    return `${normalizedBase}${path.replace(/^\//, "")}`;
+}
+
+let entries = manualEntries || (collection !== "all" ? await getCollection(collection as any) : []);
+if (page) entries = page.data;
+
+const sortedEntries = entries.sort((a: any, b: any) => {
+    if (collection === "research") {
+        return (a.data.rank ?? Number.MAX_SAFE_INTEGER) - (b.data.rank ?? Number.MAX_SAFE_INTEGER);
+    }
+
+    const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
+    const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
+    return dateB - dateA;
+});
+---
+
+<BaseLayout title={title}>
+    {(title || subtitle) && (
+        <header class="page-header">
+            {title && <h1 class="page-title">{title}</h1>}
+            {subtitle && <p class="page-subtitle">{subtitle}</p>}
+        </header>
+    )}
+
+    <section class="item-list">
+        {sortedEntries.map((entry: any) => {
+            const item = getListingItem(entry);
+            const entryCollection = entry.collection || collection;
+            const href = withBase(`/${entryCollection}/${entry.id}`);
+            return (
+                <BaseItemCard
+                    {...item}
+                    href={href}
+                    showReadMore={entryCollection === "selected-work" || entryCollection === "writing" || entryCollection === "research"}
+                    externalLabel={entryCollection === "research" ? "External PDF" : undefined}
+                />
+            );
+        })}
+    </section>
+
+    {page && page.lastPage > 1 && (
+        <nav class="pagination">
+            {page.url.prev ? (
+                <a href={page.url.prev} class="pagination-link">Newer</a>
+            ) : (
+                <span class="pagination-inactive">Newer</span>
+            )}
+            <span class="pagination-info">Page {page.currentPage} of {page.lastPage}</span>
+            {page.url.next ? (
+                <a href={page.url.next} class="pagination-link">Older</a>
+            ) : (
+                <span class="pagination-inactive">Older</span>
+            )}
+        </nav>
+    )}
+</BaseLayout>
