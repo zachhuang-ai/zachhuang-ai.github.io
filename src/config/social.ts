@@ -3,7 +3,7 @@ import type { SocialLink } from "../types";
 export const SOCIALS: SocialLink[] = [
     {
         name: "Github",
-        href: "https://github.com/zachhuang6-design",
+        href: "https://github.com/zachhuang-ai/",
         linkTitle: `Zach Huang on GitHub`,
         isActive: true,
     },
