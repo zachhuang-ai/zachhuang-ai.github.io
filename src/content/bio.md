@@ -9,16 +9,16 @@ I am currently enrolled as an undergraduate at the University of Washington's Pa
 
 ## From objects to interactions
 
-At **Palona AI**, I owned an end-to-end supervised fine-tuning workflow for Meta SAM3, from video curation and annotation through training and holdout evaluation on an NVIDIA A100 80GB GPU. I helped extend object-level visual knowledge into interaction detection by composing tracked objects into operational events for the restaurant industry.
+At **[Palona AI](https://palona.ai/)**, I owned an end-to-end supervised fine-tuning workflow for [Meta SAM3](https://ai.meta.com/sam3/), from video curation and annotation through training and holdout evaluation on an NVIDIA A100 80GB GPU. I helped extend object-level visual knowledge into interaction detection by composing tracked objects into operational events for the restaurant industry.
 
 The work involved **100+ videos**, **200K+ video frames**, and **300+ interactions**. After finding and correcting an overlapping-mask data bug, loss improved by 15%. The resulting model reached **96.81% holdout event-level interaction accuracy**, up from less than 50%.
 
 ## Learning through simulation
 
-My independent project is a 16-controlled-DOF, two-arm biomechanical golf-swing simulation in MuJoCo. I trained a reinforcement-learning residual controller and studied the gap between optimizing proxy motion objectives and the downstream task of producing straighter, higher ball flight.
+My independent project is a 16-controlled-DOF, two-arm biomechanical golf-swing simulation in [MuJoCo](https://mujoco.org/). I trained a reinforcement-learning residual controller and studied the gap between optimizing proxy motion objectives and the downstream task of producing straighter, higher ball flight.
 
 ## Beyond AI
 
 I am also a competitive golfer: a Rolex Scholastic All-American, three-time junior AJGA national tournament champion, and holder of an eight-year national tournament scoring record. That experience shapes how I approach research: iterate deliberately, measure what matters, and stay focused under uncertainty.
 
-**Tools:** Python, Java, PyTorch, Meta SAM3, MuJoCo, NumPy, Git, and Linux.
+**Tools:** Python, Java, PyTorch, [Meta SAM3](https://ai.meta.com/sam3/), [MuJoCo](https://mujoco.org/), NumPy, Git, and Linux.

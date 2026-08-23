@@ -3,10 +3,11 @@ title: "Interaction Tracking with Fine-Tuned Meta SAM3"
 sub-title: "Palona AI · Research Internship"
 date: "2026-07-15"
 description: "An end-to-end supervised fine-tuning system that turns object-level visual tracking into event-level interaction understanding."
+external_url: "https://palona.ai/"
 tags: ["Computer Vision", "Video Understanding", "PyTorch", "SAM3"]
 ---
 
-At Palona AI, I owned the supervised fine-tuning workflow for Meta SAM3 across video curation, temporal annotation, training-data preparation, GPU fine-tuning, and holdout evaluation.
+At [Palona AI](https://palona.ai/), I owned the supervised fine-tuning workflow for [Meta SAM3](https://ai.meta.com/sam3/) across video curation, temporal annotation, training-data preparation, GPU fine-tuning, and holdout evaluation.
 
 ## Scope
 
