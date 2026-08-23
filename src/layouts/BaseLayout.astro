@@ -42,7 +42,7 @@ function withBase(path: string) {
     return `${normalizedBase}${path.replace(/^\//, "")}`;
 }
 
-const faviconVersion = "2";
+const faviconVersion = "4";
 const faviconHref = `${withBase(SITE.favicon)}?v=${faviconVersion}`;
 const faviconIcoHref = `${withBase("favicon.ico")}?v=${faviconVersion}`;
 

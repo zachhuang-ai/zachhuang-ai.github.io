@@ -8,6 +8,7 @@ const research = defineCollection({
         title: z.string(),
         "sub-title": z.string().optional(),
         rank: z.number(),
+        date: z.string().optional(),
         description: z.string().optional(),
         "current-direction": z.string().optional(),
         current_direction: z.string().optional(),

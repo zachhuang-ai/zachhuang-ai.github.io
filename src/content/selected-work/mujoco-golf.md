@@ -1,13 +1,13 @@
 ---
 title: "MuJoCo Golf Swing AI"
-sub-title: "Independent Research & Engineering Project"
-date: "2026-01-01"
+sub-title: "Independent Project"
+date: "2026-05-15"
 description: "A physics-based, two-arm biomechanical golf-swing simulation with a reinforcement-learning residual controller."
 external_url: "https://github.com/zachhuang6-design/mujoco-golf-ai"
 tags: ["Reinforcement Learning", "MuJoCo", "Simulation", "Physical AI"]
 ---
 
-I built a MuJoCo golf-swing system that grew from a two-joint proof-of-contact prototype into a **16-controlled-DOF** model with two torso degrees of freedom and seven for each arm.
+I built a [MuJoCo](https://mujoco.org/) golf-swing system that grew from a two-joint proof-of-contact prototype into a **16-controlled-DOF** model with two torso degrees of freedom and seven for each arm. The official [MuJoCo documentation](https://mujoco.readthedocs.io/en/stable/) is available for quick reference.
 
 ## Building the system
 
