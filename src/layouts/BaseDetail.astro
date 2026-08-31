@@ -51,7 +51,7 @@ const backHref = withBase(detail.backHref);
         <BackLink href={backHref} label={collection} />
         {detail.externalUrl && (
             <a href={detail.externalUrl} target="_blank" rel="noopener noreferrer" class="link">
-                View external
+                {detail.externalUrl.includes("github.com") ? "GitHub Project" : "View external"}
             </a>
         )}
     </div>

@@ -3,7 +3,6 @@ title: "Interaction Tracking with Fine-Tuned Meta SAM3"
 sub-title: "Palona AI · Research Internship"
 date: "2026-07-15"
 description: "An end-to-end supervised fine-tuning system that turns object-level visual tracking into event-level interaction understanding."
-external_url: "https://palona.ai/"
 tags: ["Computer Vision", "Video Understanding", "PyTorch", "SAM3"]
 ---
 
@@ -15,9 +14,9 @@ At [Palona AI](https://palona.ai/), I owned the supervised fine-tuning workflow 
 - Trained and evaluated on an **NVIDIA A100 80GB GPU**.
 - Composed tracked objects into operational events for the restaurant industry.
 
-## Debugging the representation
+## Debugging the overlapping-mask
 
-I discovered that overlapping interaction masks were overwriting one another. My discovery led to a change in the representation so one participant object could be shared across simultaneous interactions, resulting in a **15% improvement in loss**.
+I discovered that overlapping interaction masks were overwriting one another. This finding led to a change in the data pipeline so one participant object could be shared across simultaneous interactions, improving **validation loss by 15%**.
 
 ## Result
 

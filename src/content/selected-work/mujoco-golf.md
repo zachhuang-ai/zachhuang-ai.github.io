@@ -7,7 +7,7 @@ external_url: "https://github.com/zachhuang6-design/mujoco-golf-ai"
 tags: ["Reinforcement Learning", "MuJoCo", "Simulation", "Physical AI"]
 ---
 
-I built a [MuJoCo](https://mujoco.org/) golf-swing system that grew from a two-joint proof-of-contact prototype into a **16-controlled-DOF** model with two torso degrees of freedom and seven for each arm. The official [MuJoCo documentation](https://mujoco.readthedocs.io/en/stable/) is available for quick reference.
+I built a [MuJoCo](https://mujoco.org/) golf-swing system that grew from a two-joint proof-of-contact prototype into a **16-controlled-DOF** model with two torso degrees of freedom and seven for each arm. The implementation is available in the [GitHub project](https://github.com/zachhuang6-design/mujoco-golf-ai).
 
 ## Building the system
 
@@ -19,8 +19,8 @@ I increased model complexity through five stages: two-joint torque control, thre
 
 - Reduced post-impact lateral error by **73.2%**.
 - Increased maximum ball height by **84.9%**.
-- Increased evaluation-window carry distance by **26.9%**.
+- Increased carry distance by **26.9%**.
 - Improved target-line factor from **0.004 to 0.783**.
 - Achieved a best saved-model reward of **3277.84**.
 
-Pose-tracking error increased about 3.8% even as ball flight became dramatically straighter and higher. That tradeoff exposed the difference between optimizing a proxy motion objective and optimizing the true downstream task.
+Pose-tracking error increased about 3.8% even as ball flight became dramatically straighter and farther. That tradeoff exposed the difference between optimizing a proxy motion objective and optimizing the true downstream task.

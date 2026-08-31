@@ -8,12 +8,12 @@ export const PAGES: PagesConfig = {
     },
     "selected-work": {
         title: "Selected Work",
-        subtitle: "Projects where machine learning, simulation, and careful evaluation meet real technical constraints.",
+        subtitle: "Selected projects spanning computer vision, video understanding, reinforcement learning, and physical AI.",
         isActive: true,
     },
     research: {
         title: "Research",
-        subtitle: "I am interested in multimodal perception, video understanding, embodied AI, reinforcement learning, simulation, and foundation-model fine-tuning.",
+        subtitle: "Beyond interaction understanding and physical intelligence, I have also used AI-assisted methods to explore causal modeling of cumulative advantage through public data and computational simulation.",
         isActive: true,
     },
     writing: {

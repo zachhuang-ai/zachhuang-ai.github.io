@@ -52,7 +52,11 @@ const sortedEntries = entries.sort((a: any, b: any) => {
                     {...item}
                     href={href}
                     showReadMore={entryCollection === "selected-work" || entryCollection === "writing" || entryCollection === "research"}
-                    externalLabel={entryCollection === "research" ? "External PDF" : undefined}
+                    externalLabel={entryCollection === "research"
+                        ? "External PDF"
+                        : item.externalUrl?.includes("github.com")
+                            ? "GitHub Project"
+                            : undefined}
                 />
             );
         })}
