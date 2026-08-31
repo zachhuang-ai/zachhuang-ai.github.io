@@ -22,5 +22,3 @@ My independent project is a 16-controlled-DOF, two-arm biomechanical golf-swing 
 I am also a competitive golfer: a Rolex Scholastic All-American, three-time junior AJGA national tournament champion, and holder of an eight-year national tournament scoring record. That experience shapes how I approach research: iterate deliberately, measure what matters, and stay focused under uncertainty.
 
 **Founding Host, Washington Cup** — Secured **\$60K in support from Sahalee Country Club** and led junior golfers in raising **\$110K+ over three years** for the AJGA ACE Grant and Bridge of Promise.
-
-**Tools:** Python, Java, PyTorch, [Meta SAM3](https://ai.meta.com/sam3/), [MuJoCo](https://mujoco.org/), NumPy, Git, and Linux.
